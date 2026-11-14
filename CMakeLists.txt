@@ -7,4 +7,5 @@ include_directories(src)
 
 add_executable(bminor
         src/token.cpp
+        src/lexer.cpp
 )
