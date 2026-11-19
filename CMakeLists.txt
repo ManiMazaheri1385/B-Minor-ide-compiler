@@ -9,4 +9,5 @@ add_executable(bminor
         src/token.cpp
         src/lexer.cpp
         src/ast.cpp
+        src/parser.cpp
 )
