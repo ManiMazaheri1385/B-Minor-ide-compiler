@@ -1,0 +1,40 @@
+/* A tour of B-Minor: every construct the front-end supports. */
+MAX: integer = 10;
+greeting: string = "hello\n";
+flag: boolean = true;
+letter: char = 'a';
+nums: array [5] integer = {1, 2, 3, 4, 5};
+grid: array [2] array [2] integer = {{1, 2}, {3, 4}};
+
+factorial: function integer (n: integer) = {
+    if (n <= 1) return 1;          // base case
+    return n * factorial(n - 1);
+}
+
+sum: function integer (a: array [] integer, len: integer);   // prototype
+
+sum: function integer (a: array [] integer, len: integer) = {
+    total: integer = 0;
+    i: integer;
+    for (i = 0; i < len; i++) {
+        total = total + a[i];
+    }
+    return total;
+}
+
+report: function void (msg: string) = {
+    print msg, "\n";
+}
+
+main: function integer () = {
+    x: integer = 2 ^ 3 ^ 2;
+    y: integer = -x * (3 + 4) % 5;
+    while (x > 0 && !(y == 0) || flag) {
+        x--;
+        if (x == 3) print "three", '\n';
+        else print x;
+    }
+    print factorial(5), sum(nums, 5), "\n";
+    report("done");
+    return 0;
+}

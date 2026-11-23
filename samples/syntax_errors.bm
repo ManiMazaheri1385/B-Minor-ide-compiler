@@ -1,0 +1,12 @@
+x: integer = ;
+y: integer = 42;
+f: function integer (n: integer) = {
+    if (n > 0
+    {
+        return n;
+    }
+    z: integer = 3 +;
+    return z
+}
+w: integer = 5
+v: integer = 6;
