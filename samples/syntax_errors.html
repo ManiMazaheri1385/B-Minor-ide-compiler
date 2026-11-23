@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>samples\syntax_errors.bm</title>
+<style>
+body{background:#1e1f22;color:#d7d7d7;font-family:system-ui,sans-serif;margin:2rem}
+pre.code{background:#16171a;padding:1rem 1.2rem;border-radius:8px;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;color:#f2f2f2}
+.kw{color:#4f8cff;font-weight:bold}
+.ty{color:#2ec4b6}
+.var{color:#f2f2f2}
+.fn{color:#e6c34a}
+.lit.num,.lit.bool{color:#ff9d3c}
+.lit.str{color:#7fbf6a}
+.op{color:#b4b4b4}
+.cmt{color:#707070;font-style:italic}
+.err{color:#ff5555;text-decoration:underline wavy #ff5555}
+ul.diags{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#ff8888}
+</style>
+</head>
+<body>
+<h3>samples\syntax_errors.bm</h3>
+<pre class="code"><span class="var">x</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="op">;</span>
+<span class="var">y</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">42</span><span class="op">;</span>
+<span class="fn">f</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">n</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="kw">if</span> <span class="op">(</span><span class="var">n</span> <span class="op">&gt;</span> <span class="lit num">0</span>
+    <span class="op">{</span>
+        <span class="kw">return</span> <span class="var">n</span><span class="op">;</span>
+    <span class="op">}</span>
+    <span class="var">z</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">3</span> <span class="op">+</span><span class="op">;</span>
+    <span class="kw">return</span> <span class="var">z</span>
+<span class="op">}</span>
+<span class="var">w</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">5</span>
+<span class="var">v</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">6</span><span class="op">;</span>
+</pre>
+<h4>Diagnostics</h4>
+<ul class="diags">
+<li>samples\syntax_errors.bm:1:14: syntax error: expected an expression, got ';'</li>
+<li>samples\syntax_errors.bm:4:14: syntax error: expected ')', got '{'</li>
+<li>samples\syntax_errors.bm:8:21: syntax error: expected an expression, got ';'</li>
+<li>samples\syntax_errors.bm:9:13: syntax error: expected ';', got '}'</li>
+<li>samples\syntax_errors.bm:11:15: syntax error: expected ';', got 'v'</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>samples\valid_full.bm</title>
+<style>
+body{background:#1e1f22;color:#d7d7d7;font-family:system-ui,sans-serif;margin:2rem}
+pre.code{background:#16171a;padding:1rem 1.2rem;border-radius:8px;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;color:#f2f2f2}
+.kw{color:#4f8cff;font-weight:bold}
+.ty{color:#2ec4b6}
+.var{color:#f2f2f2}
+.fn{color:#e6c34a}
+.lit.num,.lit.bool{color:#ff9d3c}
+.lit.str{color:#7fbf6a}
+.op{color:#b4b4b4}
+.cmt{color:#707070;font-style:italic}
+.err{color:#ff5555;text-decoration:underline wavy #ff5555}
+ul.diags{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#ff8888}
+</style>
+</head>
+<body>
+<h3>samples\valid_full.bm</h3>
+<pre class="code"><span class="cmt">/* A tour of B-Minor: every construct the front-end supports. */</span>
+<span class="var">MAX</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">10</span><span class="op">;</span>
+<span class="var">greeting</span><span class="op">:</span> <span class="ty">string</span> <span class="op">=</span> <span class="lit str">&quot;hello\n&quot;</span><span class="op">;</span>
+<span class="var">flag</span><span class="op">:</span> <span class="ty">boolean</span> <span class="op">=</span> <span class="lit bool">true</span><span class="op">;</span>
+<span class="var">letter</span><span class="op">:</span> <span class="ty">char</span> <span class="op">=</span> <span class="lit str">'a'</span><span class="op">;</span>
+<span class="var">nums</span><span class="op">:</span> <span class="kw">array</span> <span class="op">[</span><span class="lit num">5</span><span class="op">]</span> <span class="ty">integer</span> <span class="op">=</span> <span class="op">{</span><span class="lit num">1</span><span class="op">,</span> <span class="lit num">2</span><span class="op">,</span> <span class="lit num">3</span><span class="op">,</span> <span class="lit num">4</span><span class="op">,</span> <span class="lit num">5</span><span class="op">}</span><span class="op">;</span>
+<span class="var">grid</span><span class="op">:</span> <span class="kw">array</span> <span class="op">[</span><span class="lit num">2</span><span class="op">]</span> <span class="kw">array</span> <span class="op">[</span><span class="lit num">2</span><span class="op">]</span> <span class="ty">integer</span> <span class="op">=</span> <span class="op">{</span><span class="op">{</span><span class="lit num">1</span><span class="op">,</span> <span class="lit num">2</span><span class="op">}</span><span class="op">,</span> <span class="op">{</span><span class="lit num">3</span><span class="op">,</span> <span class="lit num">4</span><span class="op">}</span><span class="op">}</span><span class="op">;</span>
+
+<span class="fn">factorial</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">n</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="kw">if</span> <span class="op">(</span><span class="var">n</span> <span class="op">&lt;=</span> <span class="lit num">1</span><span class="op">)</span> <span class="kw">return</span> <span class="lit num">1</span><span class="op">;</span>          <span class="cmt">// base case</span>
+    <span class="kw">return</span> <span class="var">n</span> <span class="op">*</span> <span class="fn">factorial</span><span class="op">(</span><span class="var">n</span> <span class="op">-</span> <span class="lit num">1</span><span class="op">)</span><span class="op">;</span>
+<span class="op">}</span>
+
+<span class="fn">sum</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">a</span><span class="op">:</span> <span class="kw">array</span> <span class="op">[</span><span class="op">]</span> <span class="ty">integer</span><span class="op">,</span> <span class="var">len</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span><span class="op">;</span>   <span class="cmt">// prototype</span>
+
+<span class="fn">sum</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">a</span><span class="op">:</span> <span class="kw">array</span> <span class="op">[</span><span class="op">]</span> <span class="ty">integer</span><span class="op">,</span> <span class="var">len</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="var">total</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">0</span><span class="op">;</span>
+    <span class="var">i</span><span class="op">:</span> <span class="ty">integer</span><span class="op">;</span>
+    <span class="kw">for</span> <span class="op">(</span><span class="var">i</span> <span class="op">=</span> <span class="lit num">0</span><span class="op">;</span> <span class="var">i</span> <span class="op">&lt;</span> <span class="var">len</span><span class="op">;</span> <span class="var">i</span><span class="op">++</span><span class="op">)</span> <span class="op">{</span>
+        <span class="var">total</span> <span class="op">=</span> <span class="var">total</span> <span class="op">+</span> <span class="var">a</span><span class="op">[</span><span class="var">i</span><span class="op">]</span><span class="op">;</span>
+    <span class="op">}</span>
+    <span class="kw">return</span> <span class="var">total</span><span class="op">;</span>
+<span class="op">}</span>
+
+<span class="fn">report</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">void</span> <span class="op">(</span><span class="var">msg</span><span class="op">:</span> <span class="ty">string</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="kw">print</span> <span class="var">msg</span><span class="op">,</span> <span class="lit str">&quot;\n&quot;</span><span class="op">;</span>
+<span class="op">}</span>
+
+<span class="fn">main</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="var">x</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">2</span> <span class="op">^</span> <span class="lit num">3</span> <span class="op">^</span> <span class="lit num">2</span><span class="op">;</span>
+    <span class="var">y</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="op">-</span><span class="var">x</span> <span class="op">*</span> <span class="op">(</span><span class="lit num">3</span> <span class="op">+</span> <span class="lit num">4</span><span class="op">)</span> <span class="op">%</span> <span class="lit num">5</span><span class="op">;</span>
+    <span class="kw">while</span> <span class="op">(</span><span class="var">x</span> <span class="op">&gt;</span> <span class="lit num">0</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="op">(</span><span class="var">y</span> <span class="op">==</span> <span class="lit num">0</span><span class="op">)</span> <span class="op">||</span> <span class="var">flag</span><span class="op">)</span> <span class="op">{</span>
+        <span class="var">x</span><span class="op">--</span><span class="op">;</span>
+        <span class="kw">if</span> <span class="op">(</span><span class="var">x</span> <span class="op">==</span> <span class="lit num">3</span><span class="op">)</span> <span class="kw">print</span> <span class="lit str">&quot;three&quot;</span><span class="op">,</span> <span class="lit str">'\n'</span><span class="op">;</span>
+        <span class="kw">else</span> <span class="kw">print</span> <span class="var">x</span><span class="op">;</span>
+    <span class="op">}</span>
+    <span class="kw">print</span> <span class="fn">factorial</span><span class="op">(</span><span class="lit num">5</span><span class="op">)</span><span class="op">,</span> <span class="fn">sum</span><span class="op">(</span><span class="var">nums</span><span class="op">,</span> <span class="lit num">5</span><span class="op">)</span><span class="op">,</span> <span class="lit str">&quot;\n&quot;</span><span class="op">;</span>
+    <span class="fn">report</span><span class="op">(</span><span class="lit str">&quot;done&quot;</span><span class="op">)</span><span class="op">;</span>
+    <span class="kw">return</span> <span class="lit num">0</span><span class="op">;</span>
+<span class="op">}</span>
+</pre>
+</body>
+</html>

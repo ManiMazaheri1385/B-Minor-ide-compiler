@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>samples\lex_errors.bm</title>
+<style>
+body{background:#1e1f22;color:#d7d7d7;font-family:system-ui,sans-serif;margin:2rem}
+pre.code{background:#16171a;padding:1rem 1.2rem;border-radius:8px;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;color:#f2f2f2}
+.kw{color:#4f8cff;font-weight:bold}
+.ty{color:#2ec4b6}
+.var{color:#f2f2f2}
+.fn{color:#e6c34a}
+.lit.num,.lit.bool{color:#ff9d3c}
+.lit.str{color:#7fbf6a}
+.op{color:#b4b4b4}
+.cmt{color:#707070;font-style:italic}
+.err{color:#ff5555;text-decoration:underline wavy #ff5555}
+ul.diags{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#ff8888}
+</style>
+</head>
+<body>
+<h3>samples\lex_errors.bm</h3>
+<pre class="code"><span class="var">x</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">5</span><span class="err">@</span><span class="op">;</span>   <span class="cmt">/* '@' is not a valid B-Minor token */</span>
+<span class="var">y</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">10</span><span class="op">;</span>
+<span class="var">s</span><span class="op">:</span> <span class="ty">string</span> <span class="op">=</span> <span class="err">&quot;unterminated</span>
+<span class="var">c</span><span class="op">:</span> <span class="ty">char</span> <span class="op">=</span> <span class="err">'ab'</span><span class="op">;</span>
+<span class="var">d</span><span class="op">:</span> <span class="ty">char</span> <span class="op">=</span> <span class="err">''</span><span class="op">;</span>
+<span class="var">e</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">1</span> <span class="err">&amp;</span> <span class="lit num">2</span><span class="op">;</span>
+<span class="var">msg</span><span class="op">:</span> <span class="ty">string</span> <span class="op">=</span> <span class="lit str">&quot;bad \q escape&quot;</span><span class="op">;</span>
+<span class="err">/* this block comment never ends
+</span></pre>
+<h4>Diagnostics</h4>
+<ul class="diags">
+<li>samples\lex_errors.bm:1:15: lexical error: invalid character '@'</li>
+<li>samples\lex_errors.bm:3:13: lexical error: unterminated string literal</li>
+<li>samples\lex_errors.bm:4:11: lexical error: character literal contains more than one character</li>
+<li>samples\lex_errors.bm:5:11: lexical error: empty character literal</li>
+<li>samples\lex_errors.bm:6:16: lexical error: invalid character '&amp;' (did you mean '&amp;&amp;'?)</li>
+<li>samples\lex_errors.bm:7:20: lexical error: invalid escape sequence '\q'</li>
+<li>samples\lex_errors.bm:8:1: lexical error: unterminated block comment</li>
+</ul>
+</body>
+</html>
