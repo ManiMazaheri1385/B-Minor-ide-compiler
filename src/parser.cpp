@@ -172,6 +172,7 @@ NodePtr Parser::parseDeclaration(bool topLevel) {
         expect(TokenType::ASSIGN, "'=' or ';' after function signature");
         if (!at(TokenType::LBRACE)) fail("expected '{' to start the function body, got " + describeCur());
         fn->add("body", parseBlock());
+        if (const Node* b = fn->child("body")) fn->endLoc = b->endLoc;
         return fn;
     }
 
@@ -232,6 +233,7 @@ NodePtr Parser::parseBlock() {
     auto blk = mk(NodeKind::Block, toks_[li].loc, "", static_cast<int>(li));
     while (!at(TokenType::RBRACE) && !at(TokenType::END_OF_FILE)) blk->addItem("stmt", parseStatementRecovering());
     expectSoft(TokenType::RBRACE, "'}'");
+    blk->endLoc = locAfterPrevious();
     return blk;
 }
 
@@ -405,6 +407,7 @@ NodePtr Parser::parsePostfix() {
                 } while (match(TokenType::COMMA));
             }
             expectSoft(TokenType::RPAREN, "')'");
+            n->endLoc = locAfterPrevious();
             e = std::move(n);
         } else if (at(TokenType::INC) || at(TokenType::DEC)) {
             std::size_t op = curIndex();
