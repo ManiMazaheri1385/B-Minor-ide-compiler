@@ -1,0 +1,25 @@
+/* Sample showcasing Phase 2 semantic errors, warnings, and info diagnostics. */
+x: integer = 10;
+
+bad_proto: function integer (a: integer);
+bad_proto: function integer (a: boolean) = {
+    return 0;
+}
+
+void_fn: function void () = {
+    return 5;
+}
+
+main: function integer () = {
+    x: integer = 20;            // W2001: shadows global x
+    uninit: integer;
+    unused: integer = 99;       // I2001: unused variable
+    a: integer = 1 + true;      // E2007: arithmetic type error
+    b: boolean = 'a' < 'b';     // E2007: ordering requires integer
+    c: integer = "hello";       // E2003: initializer mismatch
+    if (a) {                    // E2006: condition must be boolean
+        print unknown_var;      // E2001: undefined symbol
+    }
+    bad_proto(1, 2);            // E2004: wrong arg count
+    return uninit;              // W2002: use before initialization
+}
