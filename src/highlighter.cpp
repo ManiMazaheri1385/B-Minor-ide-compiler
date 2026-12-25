@@ -110,7 +110,10 @@ const char* kCss =
     ".op{color:#b4b4b4}\n"
     ".cmt{color:#707070;font-style:italic}\n"
     ".err{color:#ff5555;text-decoration:underline wavy #ff5555}\n"
-    "ul.diags{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#ff8888}\n";
+    "ul.diags{font-family:ui-monospace,Consolas,monospace;font-size:13px}\n"
+    "ul.diags li.err{color:#ff8888;text-decoration:none}\n"
+    "ul.diags li.warn{color:#f5c542}\n"
+    "ul.diags li.info{color:#7cc4ff}\n";
 
 }
 
@@ -209,7 +212,11 @@ std::string Highlighter::renderHtml(const std::string& title, const std::vector<
     out += "</pre>\n";
     if (!diags.empty()) {
         out += "<h4>Diagnostics</h4>\n<ul class=\"diags\">\n";
-        for (const auto& d : diags) out += "<li>" + htmlEscape(d.format()) + "</li>\n";
+        for (const auto& d : diags) {
+            const char* sevCls = d.severity == Diagnostic::Severity::Error   ? "err" :
+                                 d.severity == Diagnostic::Severity::Warning ? "warn" : "info";
+            out += std::string("<li class=\"") + sevCls + "\">" + htmlEscape(d.format()) + "</li>\n";
+        }
         out += "</ul>\n";
     }
     out += "</body>\n</html>\n";
