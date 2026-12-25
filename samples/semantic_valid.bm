@@ -1,0 +1,33 @@
+/* Valid B-Minor program exercising prototypes, scoping, arrays, and strict typing. */
+MAX: integer = 10;
+nums: array [4] integer = {1, 2, 3, 4};
+
+sum_array: function integer (a: array [] integer, len: integer);
+
+square: function integer (n: integer) = {
+    return n ^ 2;
+}
+
+sum_array: function integer (a: array [] integer, len: integer) = {
+    total: integer = 0;
+    i: integer;
+    for (i = 0; i < len; i++) {
+        total = total + a[i];
+    }
+    return total;
+}
+
+report: function void (value: integer, ok: boolean) = {
+    if (ok && value >= MAX) {
+        print "high: ", value, '\n';
+    } else {
+        print "low: ", value, '\n';
+    }
+}
+
+main: function integer () = {
+    s: integer = sum_array(nums, 4);
+    sq: integer = square(s);
+    report(sq, s == 10);
+    return 0;
+}
