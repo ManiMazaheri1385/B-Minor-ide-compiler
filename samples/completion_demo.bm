@@ -1,0 +1,14 @@
+/* Cursor demo file for --complete and --hover */
+sum: function integer (a: integer, b: integer) = {
+    result: integer = a + b;
+    res
+    return result;
+}
+
+main: function integer () = {
+    count: integer = 5;
+    label: string = "total";
+    x: integer = sum(c
+    print label, x, "\n";
+    return count;
+}
