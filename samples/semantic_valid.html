@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>samples\semantic_valid.bm</title>
+<style>
+body{background:#1e1f22;color:#d7d7d7;font-family:system-ui,sans-serif;margin:2rem}
+pre.code{background:#16171a;padding:1rem 1.2rem;border-radius:8px;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;color:#f2f2f2}
+.kw{color:#4f8cff;font-weight:bold}
+.ty{color:#2ec4b6}
+.var{color:#f2f2f2}
+.fn{color:#e6c34a}
+.lit.num,.lit.bool{color:#ff9d3c}
+.lit.str{color:#7fbf6a}
+.op{color:#b4b4b4}
+.cmt{color:#707070;font-style:italic}
+.err{color:#ff5555;text-decoration:underline wavy #ff5555}
+ul.diags{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+ul.diags li.err{color:#ff8888;text-decoration:none}
+ul.diags li.warn{color:#f5c542}
+ul.diags li.info{color:#7cc4ff}
+</style>
+</head>
+<body>
+<h3>samples\semantic_valid.bm</h3>
+<pre class="code"><span class="cmt">/* Valid B-Minor program exercising prototypes, scoping, arrays, and strict typing. */</span>
+<span class="var">MAX</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">10</span><span class="op">;</span>
+<span class="var">nums</span><span class="op">:</span> <span class="kw">array</span> <span class="op">[</span><span class="lit num">4</span><span class="op">]</span> <span class="ty">integer</span> <span class="op">=</span> <span class="op">{</span><span class="lit num">1</span><span class="op">,</span> <span class="lit num">2</span><span class="op">,</span> <span class="lit num">3</span><span class="op">,</span> <span class="lit num">4</span><span class="op">}</span><span class="op">;</span>
+
+<span class="fn">sum_array</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">a</span><span class="op">:</span> <span class="kw">array</span> <span class="op">[</span><span class="op">]</span> <span class="ty">integer</span><span class="op">,</span> <span class="var">len</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span><span class="op">;</span>
+
+<span class="fn">square</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">n</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="kw">return</span> <span class="var">n</span> <span class="op">^</span> <span class="lit num">2</span><span class="op">;</span>
+<span class="op">}</span>
+
+<span class="fn">sum_array</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">a</span><span class="op">:</span> <span class="kw">array</span> <span class="op">[</span><span class="op">]</span> <span class="ty">integer</span><span class="op">,</span> <span class="var">len</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="var">total</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">0</span><span class="op">;</span>
+    <span class="var">i</span><span class="op">:</span> <span class="ty">integer</span><span class="op">;</span>
+    <span class="kw">for</span> <span class="op">(</span><span class="var">i</span> <span class="op">=</span> <span class="lit num">0</span><span class="op">;</span> <span class="var">i</span> <span class="op">&lt;</span> <span class="var">len</span><span class="op">;</span> <span class="var">i</span><span class="op">++</span><span class="op">)</span> <span class="op">{</span>
+        <span class="var">total</span> <span class="op">=</span> <span class="var">total</span> <span class="op">+</span> <span class="var">a</span><span class="op">[</span><span class="var">i</span><span class="op">]</span><span class="op">;</span>
+    <span class="op">}</span>
+    <span class="kw">return</span> <span class="var">total</span><span class="op">;</span>
+<span class="op">}</span>
+
+<span class="fn">report</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">void</span> <span class="op">(</span><span class="var">value</span><span class="op">:</span> <span class="ty">integer</span><span class="op">,</span> <span class="var">ok</span><span class="op">:</span> <span class="ty">boolean</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="kw">if</span> <span class="op">(</span><span class="var">ok</span> <span class="op">&amp;&amp;</span> <span class="var">value</span> <span class="op">&gt;=</span> <span class="var">MAX</span><span class="op">)</span> <span class="op">{</span>
+        <span class="kw">print</span> <span class="lit str">&quot;high: &quot;</span><span class="op">,</span> <span class="var">value</span><span class="op">,</span> <span class="lit str">'\n'</span><span class="op">;</span>
+    <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span>
+        <span class="kw">print</span> <span class="lit str">&quot;low: &quot;</span><span class="op">,</span> <span class="var">value</span><span class="op">,</span> <span class="lit str">'\n'</span><span class="op">;</span>
+    <span class="op">}</span>
+<span class="op">}</span>
+
+<span class="fn">main</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="var">s</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="fn">sum_array</span><span class="op">(</span><span class="var">nums</span><span class="op">,</span> <span class="lit num">4</span><span class="op">)</span><span class="op">;</span>
+    <span class="var">sq</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="fn">square</span><span class="op">(</span><span class="var">s</span><span class="op">)</span><span class="op">;</span>
+    <span class="fn">report</span><span class="op">(</span><span class="var">sq</span><span class="op">,</span> <span class="var">s</span> <span class="op">==</span> <span class="lit num">10</span><span class="op">)</span><span class="op">;</span>
+    <span class="kw">return</span> <span class="lit num">0</span><span class="op">;</span>
+<span class="op">}</span>
+</pre>
+</body>
+</html>

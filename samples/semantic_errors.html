@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>samples\semantic_errors.bm</title>
+<style>
+body{background:#1e1f22;color:#d7d7d7;font-family:system-ui,sans-serif;margin:2rem}
+pre.code{background:#16171a;padding:1rem 1.2rem;border-radius:8px;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;color:#f2f2f2}
+.kw{color:#4f8cff;font-weight:bold}
+.ty{color:#2ec4b6}
+.var{color:#f2f2f2}
+.fn{color:#e6c34a}
+.lit.num,.lit.bool{color:#ff9d3c}
+.lit.str{color:#7fbf6a}
+.op{color:#b4b4b4}
+.cmt{color:#707070;font-style:italic}
+.err{color:#ff5555;text-decoration:underline wavy #ff5555}
+ul.diags{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+ul.diags li.err{color:#ff8888;text-decoration:none}
+ul.diags li.warn{color:#f5c542}
+ul.diags li.info{color:#7cc4ff}
+</style>
+</head>
+<body>
+<h3>samples\semantic_errors.bm</h3>
+<pre class="code"><span class="cmt">/* Sample showcasing Phase 2 semantic errors, warnings, and info diagnostics. */</span>
+<span class="var">x</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">10</span><span class="op">;</span>
+
+<span class="fn">bad_proto</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">a</span><span class="op">:</span> <span class="ty">integer</span><span class="op">)</span><span class="op">;</span>
+<span class="fn">bad_proto</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="var">a</span><span class="op">:</span> <span class="ty">boolean</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="kw">return</span> <span class="lit num">0</span><span class="op">;</span>
+<span class="op">}</span>
+
+<span class="fn">void_fn</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">void</span> <span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="kw">return</span> <span class="lit num">5</span><span class="op">;</span>
+<span class="op">}</span>
+
+<span class="fn">main</span><span class="op">:</span> <span class="kw">function</span> <span class="ty">integer</span> <span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="op">{</span>
+    <span class="var">x</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">20</span><span class="op">;</span>            <span class="cmt">// W2001: shadows global x</span>
+    <span class="var">uninit</span><span class="op">:</span> <span class="ty">integer</span><span class="op">;</span>
+    <span class="var">unused</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">99</span><span class="op">;</span>       <span class="cmt">// I2001: unused variable</span>
+    <span class="var">a</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit num">1</span> <span class="op">+</span> <span class="lit bool">true</span><span class="op">;</span>      <span class="cmt">// E2007: arithmetic type error</span>
+    <span class="var">b</span><span class="op">:</span> <span class="ty">boolean</span> <span class="op">=</span> <span class="lit str">'a'</span> <span class="op">&lt;</span> <span class="lit str">'b'</span><span class="op">;</span>     <span class="cmt">// E2007: ordering requires integer</span>
+    <span class="var">c</span><span class="op">:</span> <span class="ty">integer</span> <span class="op">=</span> <span class="lit str">&quot;hello&quot;</span><span class="op">;</span>       <span class="cmt">// E2003: initializer mismatch</span>
+    <span class="kw">if</span> <span class="op">(</span><span class="var">a</span><span class="op">)</span> <span class="op">{</span>                    <span class="cmt">// E2006: condition must be boolean</span>
+        <span class="kw">print</span> <span class="var">unknown_var</span><span class="op">;</span>      <span class="cmt">// E2001: undefined symbol</span>
+    <span class="op">}</span>
+    <span class="fn">bad_proto</span><span class="op">(</span><span class="lit num">1</span><span class="op">,</span> <span class="lit num">2</span><span class="op">)</span><span class="op">;</span>            <span class="cmt">// E2004: wrong arg count</span>
+    <span class="kw">return</span> <span class="var">uninit</span><span class="op">;</span>              <span class="cmt">// W2002: use before initialization</span>
+<span class="op">}</span>
+</pre>
+<h4>Diagnostics</h4>
+<ul class="diags">
+<li class="info">samples\semantic_errors.bm:2:1: semantic info [I2001]: variable 'x' is declared but never used</li>
+<li class="err">samples\semantic_errors.bm:5:1: semantic error [E2008]: function 'bad_proto' signature does not match previous declaration: expected '(a: integer) -&gt; integer', got '(a: boolean) -&gt; integer'</li>
+<li class="err">samples\semantic_errors.bm:10:5: semantic error [E2005]: void function cannot return a value</li>
+<li class="warn">samples\semantic_errors.bm:14:5: semantic warning [W2001]: variable 'x' shadows outer declaration at samples\semantic_errors.bm:2:1</li>
+<li class="info">samples\semantic_errors.bm:14:5: semantic info [I2001]: variable 'x' is declared but never used</li>
+<li class="info">samples\semantic_errors.bm:16:5: semantic info [I2001]: variable 'unused' is declared but never used</li>
+<li class="err">samples\semantic_errors.bm:17:22: semantic error [E2007]: arithmetic operator '+' requires 'integer', got 'boolean'</li>
+<li class="info">samples\semantic_errors.bm:18:5: semantic info [I2001]: variable 'b' is declared but never used</li>
+<li class="err">samples\semantic_errors.bm:18:18: semantic error [E2007]: ordering operator '&lt;' requires 'integer' operands, got 'char' and 'char'</li>
+<li class="info">samples\semantic_errors.bm:19:5: semantic info [I2001]: variable 'c' is declared but never used</li>
+<li class="err">samples\semantic_errors.bm:19:18: semantic error [E2003]: type mismatch in initializer: expected 'integer', got 'string'</li>
+<li class="err">samples\semantic_errors.bm:20:9: semantic error [E2006]: if condition must be of type 'boolean', got 'integer'</li>
+<li class="err">samples\semantic_errors.bm:21:15: semantic error [E2001]: undefined symbol 'unknown_var'</li>
+<li class="err">samples\semantic_errors.bm:23:5: semantic error [E2004]: function 'bad_proto' expects 1 argument(s), got 2</li>
+<li class="warn">samples\semantic_errors.bm:24:12: semantic warning [W2002]: variable 'uninit' used before initialization</li>
+</ul>
+</body>
+</html>
